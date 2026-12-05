@@ -52,11 +52,11 @@ def read_movie(movie_id: int):
         return None
     return Movie(id = row["id"], title = row["title"], director = row["director"])
 
-def update_movie(movie_id: int) -> bool:
+def update_movie(movie_id: int, movie: MovieCreate) -> bool:
     conn = create_conn()
     cursor = conn.cursor()
 
-    cursor.execute("update movies set title = ?, director = ? where id = ?", (movie.title, movie.director, movie_id))
+    cursor.execute("update movies set title = ?, director = ? where id = ?", (Movie.title, Movie.director, movie_id))
     conn.commit()
     update = cursor.rowcount
     conn.close()
