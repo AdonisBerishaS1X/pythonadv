@@ -8,7 +8,7 @@ from unicodedata import category
 router = APIRouter()
 @router.get("/categories/", response_model=list[category()])
 def read_categories():
-    conn = get_db_com();
+   # conn = get_db_com();
     cursor = conn.cursor()
     cursor.ex("'Select.*from Categories'")
 
